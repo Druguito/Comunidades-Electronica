@@ -1,0 +1,410 @@
+.event-calendar {
+  margin: 2rem 0;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.calendar-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--event-accent);
+  text-shadow: 0 0 20px var(--event-accent);
+}
+
+.calendar-icon {
+  font-size: 1.8rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.title-text {
+  letter-spacing: 0.2em;
+}
+
+/* Section Labels */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+}
+
+.section-label.upcoming {
+  color: var(--event-accent);
+}
+
+.section-label.past {
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 2rem;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--event-accent);
+  border-radius: 50%;
+  animation: pulseDot 1.5s infinite;
+  box-shadow: 0 0 10px var(--event-accent);
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Events List */
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Event Card */
+.event-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.event-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
+}
+
+.event-card.expanded {
+  border-color: var(--event-accent);
+  box-shadow: 0 0 30px rgba(var(--event-accent-rgb, 57, 255, 20), 0.15);
+}
+
+.event-card.past {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.event-card.past:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Event Header */
+.event-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.event-date-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, var(--event-accent), rgba(var(--event-accent-rgb, 57, 255, 20), 0.5));
+  border-radius: 12px;
+  color: #000;
+  font-weight: 700;
+}
+
+.event-card.past .event-date-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.date-day {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.date-month {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.event-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+  color: white;
+}
+
+.event-venue,
+.event-time {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0.2rem 0;
+}
+
+.venue-icon,
+.time-icon {
+  font-size: 0.9rem;
+}
+
+.expand-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.expand-indicator svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.event-card.expanded .expand-indicator svg {
+  transform: rotate(180deg);
+  color: var(--event-accent);
+}
+
+/* Event Details */
+.event-details {
+  padding: 0 1rem 1rem;
+  animation: slideDown 0.3s ease-out;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-description {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+
+.event-lineup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+}
+
+.lineup-label {
+  color: var(--event-accent);
+  font-weight: 600;
+}
+
+.lineup-artists {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.event-price {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0.75rem 0;
+}
+
+/* Event Actions */
+.event-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.action-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: white;
+}
+
+.whatsapp-btn:hover {
+  background: #20bd5a;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+}
+
+.ticket-btn {
+  background: var(--event-accent);
+  color: #000;
+}
+
+.ticket-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(var(--event-accent-rgb, 57, 255, 20), 0.4);
+}
+
+.preview-btn {
+  background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
+  color: white;
+}
+
+.preview-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(253, 29, 29, 0.4);
+}
+
+/* Main Group CTA */
+.main-group-cta {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.main-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+}
+
+.main-whatsapp-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.main-whatsapp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+}
+
+/* Venue Link */
+.venue-link {
+  color: var(--event-accent);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.venue-link:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 10px var(--event-accent);
+}
+
+/* Event Image */
+.event-image-container {
+  margin: 0 -1rem 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.event-image {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  display: block;
+}
+
+/* No Events */
+.no-events {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.no-events-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.no-events p {
+  margin: 0.5rem 0;
+}
+
+.no-events-sub {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Past Section */
+.past-section .events-list {
+  gap: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .event-header {
+    padding: 0.75rem;
+  }
+
+  .event-date-badge {
+    min-width: 48px;
+    height: 48px;
+  }
+
+  .date-day {
+    font-size: 1.2rem;
+  }
+
+  .event-name {
+    font-size: 1rem;
+  }
+
+  .event-actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    justify-content: center;
+  }
+}
