@@ -243,8 +243,8 @@ export const communities = [
     colorRgb: '255, 0, 255',
     gradient: 'linear-gradient(135deg, #ff00ff, #00ffff, #ffff00, #ff00ff)',
     genres: ['Todos los géneros', 'Psytrance', 'Progressive', 'Minimal', 'Tech House'],
-    soundcloudUrl: 'https://soundcloud.com/hardstyle_music/brennan-heart-fifo',
-    startTime: 64,
+    soundcloudUrl: 'https://soundcloud.com/ksn1/lightforce-join-me-ksn-schranz-rework-freedl',
+    startTime: 145,
     // Playlists
     playlists: [
       {
